@@ -1,0 +1,154 @@
+{
+    "metadata": {
+        "description": "The directory: base OU, domain controllers, companies, sites and search scopes. Detail: docs\\Configuration.md."
+    },
+    "baseOU": "OU=Example,DC=example,DC=test",
+    "_employeeStandardizations": "true: titles and departments are checked and placed by employeeStandardizations.json (required then). false: that file isn't read.",
+    "employeeStandardizations": true,
+    "_domainControllers": "Tried in order (full names); the first answering on port 9389 is used for the whole run. Empty: the one Windows picks.",
+    "domainControllers": [],
+    "dcTimeoutSeconds": 2,
+    "_matchNearestManager": "Two managers with the same display name: true picks the one sharing the most OU levels with the employee (a tie asks); false always asks.",
+    "matchNearestManager": false,
+    "reportRules": {
+        "_comment": "topLevelManager is the top of the org chart. Everyone between a person and the top must be enabled and visible in Exchange.",
+        "topLevelManager": "Chief, Carla",
+        "_assumeOutsideManagersEnabled": "A manager outside baseOU with no override: true ends the chain there as valid; false takes everyone below them out.",
+        "assumeOutsideManagersEnabled": true
+    },
+    "managerOverrides": {
+        "_comment": "Force a manager/upperManager for people whose real manager is outside this domain. Keyed on displayName.",
+        "Chief, Carla": {
+            "manager": "Chief, Carla",
+            "upperManager": "Chief, Carla"
+        }
+    },
+    "companies": {
+        "HQ01": {
+            "name": "Example Fiber LLC",
+            "ou": "OU=HQ01",
+            "site": "HQ"
+        },
+        "HQ02": {
+            "name": "Example Chem LLC",
+            "ou": "OU=HQ02",
+            "site": "HQ"
+        },
+        "BR01": {
+            "name": "Example Branch LLC",
+            "ou": "OU=BR01",
+            "site": "BR"
+        }
+    },
+    "_searchScopes": "Named sets of accounts (users: whole-username regex; ous: DN pieces) that scripts skip and reports choose. Combined with each site's own.",
+    "searchScopes": {
+        "service": {
+            "users": [
+                ".*-svc-.*"
+            ]
+        },
+        "admin": {
+            "users": [
+                "adm.*"
+            ]
+        },
+        "ras": {
+            "users": [
+                ".*-ras-.*"
+            ]
+        }
+    },
+    "sites": {
+        "HQ": {
+            "name": "Headquarters",
+            "ou": "OU=hq",
+            "usersOU": "OU=users,OU=hq",
+            "searchOU": "OU=users,OU=hq",
+            "searchScopes": {
+                "service": {
+                    "ous": [
+                        "OU=svc,OU=IT,OU=users,OU=hq",
+                        "OU=shared email,OU=IT,OU=users,OU=hq"
+                    ]
+                },
+                "contractors": {
+                    "users": [
+                        "tlee",
+                        "kmoss"
+                    ]
+                },
+                "ras": {
+                    "ous": [
+                        "OU=ras,OU=IT,OU=users,OU=hq"
+                    ]
+                },
+                "terminated": {
+                    "ous": [
+                        "OU=terminated,OU=IT,OU=users,OU=hq"
+                    ]
+                },
+                "_sharedContacts": "Non-person contacts (control rooms, shared desk phones), outside searchOU: only a profile that includes them reads them.",
+                "sharedContacts": {
+                    "ous": [
+                        "OU=contacts,OU=hq"
+                    ]
+                }
+            },
+            "properties": {
+                "officeLocation": "Headquarters",
+                "street": "1 Example Way",
+                "poBox": "",
+                "city": "Exampleton",
+                "state": "Example State",
+                "postalCode": "00001",
+                "country": "United States",
+                "countryCode": "840",
+                "countryAbbrev": "US",
+                "webPage": "www.example.test"
+            }
+        },
+        "BR": {
+            "name": "Branch",
+            "ou": "OU=branch",
+            "usersOU": "OU=users,OU=branch",
+            "searchOU": [
+                "OU=users,OU=branch",
+                "OU=contacts,OU=branch"
+            ],
+            "searchScopes": {
+                "service": {
+                    "ous": [
+                        "OU=svc,OU=IT,OU=users,OU=branch"
+                    ]
+                },
+                "test": {
+                    "ous": [
+                        "OU=test,OU=IT,OU=users,OU=branch"
+                    ]
+                },
+                "terminated": {
+                    "ous": [
+                        "OU=terminated,OU=IT,OU=users,OU=branch"
+                    ]
+                }
+            },
+            "properties": {
+                "officeLocation": "Branch",
+                "street": "2 Branch Road",
+                "poBox": "",
+                "city": "Branchville",
+                "state": "Example State",
+                "postalCode": "00002",
+                "country": "United States",
+                "countryCode": "840",
+                "countryAbbrev": "US",
+                "webPage": "www.example.test"
+            },
+            "companyOverrides": {
+                "BR01": {
+                    "street": "3 Branch Road"
+                }
+            }
+        }
+    }
+}

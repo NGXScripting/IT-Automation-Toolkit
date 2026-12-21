@@ -1,0 +1,91 @@
+{
+    "metadata": {
+        "description": "Update sheets, naming and new-account defaults for Update-ADEmployee and Convert-ADAccount. Detail: docs\\Configuration.md."
+    },
+    "input": {
+        "_comment": "Where update sheets live, the file types offered, and how many recent files the prompt lists (newest first, no age cut-off).",
+        "path": "{Data}\\ActiveDirectory\\Updates",
+        "extensions": [
+            ".xlsx",
+            ".xlsm",
+            ".csv"
+        ],
+        "recentCount": 5,
+        "_matchAttributeNamesComment": "true: a column named after an entry's AD attribute (ipPhone) is read as that entry, besides its header and aliases.",
+        "matchAttributeNames": false,
+        "_clearComment": "A cell holding clearToken (any case) clears that attribute; a blank cell changes nothing. clearRefused: entries a clear is refused for.",
+        "_matchKeyComment": "How a row finds its account: displayName (default), employeeID or objectGUID. Its column must be in the sheet; never written on an update.",
+        "matchKey": "displayName",
+        "clearToken": "<clear>",
+        "clearRefused": [
+            "jobTitle",
+            "department"
+        ]
+    },
+    "name": {
+        "_comment": "How the display name splits into surname and given name for a new account. AD's sn keeps the full surname ('Doe Sr.').",
+        "splitOn": ",",
+        "order": [
+            "sn",
+            "givenName"
+        ],
+        "_suffixesComment": "Dropped from {sn} in usernames and email addresses only ('Doe Sr.' gives doe). Only letters count; a word with none is dropped.",
+        "suffixes": [
+            "Jr",
+            "Sr",
+            "II",
+            "III",
+            "IV",
+            "V",
+            "PhD",
+            "MD",
+            "Esq"
+        ]
+    },
+    "username": {
+        "_comment": "Template when no accountType matches. A username from the sheet wins; the operator always sees the result and can change it.",
+        "default": "{sn:7}{n}"
+    },
+    "newAccount": {
+        "_comment": "Defaults for every account this script creates. An accountType's 'options' block overrides these per type.",
+        "upnSuffix": "example.test",
+        "enabled": true,
+        "changePasswordAtLogon": false,
+        "passwordNeverExpires": false,
+        "cannotChangePassword": false,
+        "passwordPrompt": "generate",
+        "_passwordPromptComment": "generate: one per account from passwordProfile, shown once. perUser: asked for each. batch: asked once per run. All meet the domain policy.",
+        "passwordProfile": "activeDirectory",
+        "_passwordProfileComment": "The password profile (Configurations\\Global\\toolkit.json, passwordProfiles) that generate uses."
+    },
+    "changeSummary": "grid",
+    "_changeSummaryComment": "How Update-ADEmployee shows its changes at the end: grid, table or none. -grid always opens the grid.",
+    "accountTypes": [
+        {
+            "_comment": "Warehouse-management accounts: one job-title match picks both the username template and the AD flags.",
+            "name": "LTO",
+            "_passwordPromptComment": "Overrides newAccount.passwordPrompt for this type. batch: typed once at the first such account in a run, reused, never stored.",
+            "passwordPrompt": "batch",
+            "whenJobTitle": "^\\s*LTO\\b",
+            "usernameTemplate": "hq-lto-{sn}{n}",
+            "options": {
+                "passwordNeverExpires": true,
+                "cannotChangePassword": true
+            }
+        },
+        {
+            "name": "Service Account",
+            "whenJobTitle": "^\\s*Service Account\\b",
+            "usernameTemplate": "hq-svc-{sn}{n}",
+            "options": {
+                "passwordNeverExpires": true,
+                "cannotChangePassword": true
+            }
+        }
+    ],
+    "conversion": {
+        "_comment": "Convert-ADAccount: the source is renamed aside, the new object made in the same OU, then the source deleted. Kept: attributes.json convert.",
+        "renameSuffix": ".OLD",
+        "_renameSuffixComment": "Added to the parked source's CN and display name, so a failed run leaves it intact and recognizable as an aborted conversion."
+    }
+}

@@ -1,0 +1,502 @@
+{
+    "metadata": {
+        "description": "Every attribute the toolkit updates, carries, stamps or reports, defined once. Detail: docs\\Configuration.md."
+    },
+    "_fields": "Entry keys: attribute, header, summary, update, convert, stamp, report. Each is described in docs\\Configuration.md.",
+    "attributes": {
+        "employee": {
+            "attribute": "displayName",
+            "header": "Employee",
+            "summary": false,
+            "update": {
+                "required": true,
+                "normalize": "noPeriods",
+                "aliases": [
+                    "Employee Name"
+                ]
+            },
+            "convert": {
+                "carry": true
+            }
+        },
+        "lastName": {
+            "attribute": "sn",
+            "header": "Last Name",
+            "summary": false,
+            "convert": {
+                "carry": true
+            }
+        },
+        "firstName": {
+            "attribute": "givenName",
+            "header": "First Name",
+            "summary": false,
+            "convert": {
+                "carry": true
+            }
+        },
+        "username": {
+            "attribute": "sAMAccountName",
+            "header": "Username",
+            "update": {
+                "when": "create"
+            },
+            "report": {
+                "calc": "username"
+            }
+        },
+        "type": {
+            "header": "Type",
+            "report": {
+                "calc": "objectType",
+                "align": "center"
+            }
+        },
+        "employeeId": {
+            "attribute": "employeeID",
+            "header": "Employee ID",
+            "update": {
+                "when": "always",
+                "aliases": [
+                    "Assoc. ID"
+                ]
+            },
+            "convert": {
+                "carry": true
+            },
+            "report": {
+                "align": "center",
+                "number": true
+            }
+        },
+        "objectGuid": {
+            "attribute": "objectGUID",
+            "header": "Object GUID",
+            "update": {
+                "when": "match"
+            }
+        },
+        "companyCode": {
+            "attribute": "company",
+            "header": "Company",
+            "update": {
+                "when": "always",
+                "lookup": "companyName",
+                "aliases": [
+                    "Division"
+                ]
+            },
+            "convert": {
+                "carry": true
+            },
+            "report": {
+                "calc": "companyCode",
+                "align": "center"
+            }
+        },
+        "company": {
+            "attribute": "company",
+            "header": "Company Name"
+        },
+        "department": {
+            "attribute": "department",
+            "header": "Department",
+            "update": {
+                "when": "always",
+                "lookup": "department",
+                "aliases": [
+                    "DEPT"
+                ]
+            },
+            "convert": {
+                "carry": true
+            }
+        },
+        "jobTitle": {
+            "attribute": "title",
+            "header": "Job Title",
+            "update": {
+                "when": "always",
+                "lookup": "jobTitle"
+            },
+            "convert": {
+                "carry": true
+            }
+        },
+        "description": {
+            "attribute": "description",
+            "header": "Description",
+            "convert": {
+                "carry": true
+            }
+        },
+        "manager": {
+            "attribute": "manager",
+            "header": "Manager",
+            "update": {
+                "when": "always",
+                "normalize": "noPeriods",
+                "lookup": "managerDN",
+                "aliases": [
+                    "Immediate Supervisor"
+                ]
+            },
+            "convert": {
+                "carry": true
+            },
+            "report": {
+                "calc": "manager"
+            }
+        },
+        "upperManager": {
+            "header": "Upper Manager",
+            "report": {
+                "calc": "upperManager"
+            }
+        },
+        "hired": {
+            "attribute": "extensionAttribute5",
+            "header": "Hired",
+            "update": {
+                "when": "always",
+                "normalize": "date",
+                "dateFormat": "yyyy-MM-dd"
+            },
+            "convert": {
+                "carry": true
+            },
+            "report": {
+                "dateFormat": "m/d/yyyy",
+                "align": "center"
+            }
+        },
+        "shiftGrade": {
+            "attribute": "extensionAttribute6",
+            "header": "Shift Grade",
+            "update": {
+                "when": "always",
+                "normalize": "upper",
+                "aliases": [
+                    "Crew"
+                ]
+            },
+            "convert": {
+                "carry": true
+            },
+            "report": {
+                "align": "center"
+            }
+        },
+        "lastChange": {
+            "attribute": "comment",
+            "header": "Last Scripted Change",
+            "summary": false,
+            "stamp": {
+                "template": "Scripted Modification - {action} by {username} on {date:MM/dd/yyyy}",
+                "actions": {
+                    "create": "Creation",
+                    "update": "Update",
+                    "toUser": "Converted to User",
+                    "toContact": "Converted to Contact"
+                }
+            },
+            "convert": {
+                "carry": true
+            }
+        },
+        "email": {
+            "attribute": "mail",
+            "header": "Email"
+        },
+        "deskPhone": {
+            "attribute": "telephoneNumber",
+            "header": "Desk Phone",
+            "update": {
+                "when": "always"
+            },
+            "convert": {
+                "carry": true
+            },
+            "report": {
+                "align": "center"
+            }
+        },
+        "directNumber": {
+            "attribute": "telephoneNumber",
+            "header": "Direct # (555-)",
+            "_comment": "Desk Phone as the printed directory reads it: '+1 555 123 4567' becomes '123.4567'. Other area codes pass through in full.",
+            "report": {
+                "align": "center",
+                "replace": {
+                    "pattern": "^\\+?1[\\s.-]*555[\\s.-]*(\\d{3})[\\s.-]*(\\d{4})$",
+                    "with": "$1.$2"
+                }
+            }
+        },
+        "extension": {
+            "attribute": "ipPhone",
+            "header": "Extension",
+            "update": {
+                "when": "always"
+            },
+            "convert": {
+                "carry": true
+            },
+            "report": {
+                "header": "Internal Extension",
+                "align": "center",
+                "number": true
+            }
+        },
+        "mobile": {
+            "attribute": "mobile",
+            "header": "Mobile",
+            "update": {
+                "when": "always"
+            },
+            "convert": {
+                "carry": true
+            },
+            "report": {
+                "align": "center"
+            }
+        },
+        "homePhone": {
+            "attribute": "homePhone",
+            "header": "Home Phone",
+            "convert": {
+                "carry": true
+            }
+        },
+        "fax": {
+            "attribute": "facsimileTelephoneNumber",
+            "header": "Fax",
+            "convert": {
+                "carry": true
+            },
+            "report": {
+                "align": "center"
+            }
+        },
+        "notes": {
+            "attribute": "info",
+            "header": "Notes",
+            "convert": {
+                "carry": true
+            }
+        },
+        "officeLocation": {
+            "attribute": "physicalDeliveryOfficeName",
+            "header": "Office",
+            "summary": false,
+            "update": {
+                "when": "includeAttributes"
+            },
+            "convert": {
+                "carry": true
+            }
+        },
+        "webPage": {
+            "attribute": "wWWHomePage",
+            "header": "Web Page",
+            "summary": false,
+            "update": {
+                "when": "includeAttributes"
+            },
+            "convert": {
+                "carry": true
+            }
+        },
+        "street": {
+            "attribute": "streetAddress",
+            "header": "Street",
+            "summary": false,
+            "update": {
+                "when": "includeAttributes"
+            },
+            "convert": {
+                "carry": true
+            }
+        },
+        "poBox": {
+            "attribute": "postOfficeBox",
+            "header": "PO Box",
+            "convert": {
+                "carry": true
+            }
+        },
+        "city": {
+            "attribute": "l",
+            "header": "City",
+            "summary": false,
+            "update": {
+                "when": "includeAttributes"
+            },
+            "convert": {
+                "carry": true
+            },
+            "report": {
+                "align": "center"
+            }
+        },
+        "state": {
+            "attribute": "st",
+            "header": "State",
+            "summary": false,
+            "update": {
+                "when": "includeAttributes"
+            },
+            "convert": {
+                "carry": true
+            }
+        },
+        "postalCode": {
+            "attribute": "postalCode",
+            "header": "Postal Code",
+            "summary": false,
+            "update": {
+                "when": "includeAttributes"
+            },
+            "convert": {
+                "carry": true
+            }
+        },
+        "countryAbbrev": {
+            "attribute": "c",
+            "header": "Country Abbreviation",
+            "summary": false,
+            "update": {
+                "when": "includeAttributes"
+            },
+            "convert": {
+                "carry": true
+            }
+        },
+        "country": {
+            "attribute": "co",
+            "header": "Country",
+            "summary": false,
+            "update": {
+                "when": "includeAttributes"
+            },
+            "convert": {
+                "carry": true
+            }
+        },
+        "countryCode": {
+            "attribute": "countryCode",
+            "header": "Country Code",
+            "summary": false,
+            "update": {
+                "when": "includeAttributes"
+            },
+            "convert": {
+                "carry": true
+            }
+        },
+        "homeDirectory": {
+            "attribute": "homeDirectory",
+            "header": "Home Directory",
+            "update": {
+                "when": "includeAttributes"
+            }
+        },
+        "homeDrive": {
+            "attribute": "homeDrive",
+            "header": "Home Drive",
+            "update": {
+                "when": "includeAttributes"
+            }
+        },
+        "photo": {
+            "attribute": "thumbnailPhoto",
+            "header": "Photo",
+            "convert": {
+                "carry": true,
+                "afterCreate": true
+            }
+        },
+        "enabled": {
+            "header": "User Enabled",
+            "report": {
+                "calc": "enabled",
+                "align": "center",
+                "conditionalFormat": "trueFalse"
+            }
+        },
+        "inOrgChart": {
+            "header": "In Org Chart",
+            "report": {
+                "calc": "inOrgChart",
+                "align": "center",
+                "conditionalFormat": "trueFalse"
+            }
+        },
+        "exchAttribute": {
+            "attribute": "msExchHideFromAddressLists",
+            "header": "Email Hidden?",
+            "update": {
+                "when": "includeAttributes",
+                "normalize": "boolean"
+            },
+            "report": {
+                "calc": "exchHidden",
+                "align": "center",
+                "conditionalFormat": [
+                    {
+                        "rule": "notBlank",
+                        "background": "#FFC7CE",
+                        "font": "#9C0006"
+                    }
+                ]
+            }
+        },
+        "ouPath": {
+            "header": "OU Path",
+            "report": {
+                "calc": "ouPath",
+                "width": 45
+            }
+        },
+        "lastLogon": {
+            "attribute": "lastLogonDate",
+            "header": "Last Logon",
+            "report": {
+                "dateFormat": "m/d/yyyy",
+                "align": "center"
+            }
+        },
+        "passwordLastSet": {
+            "attribute": "passwordLastSet",
+            "header": "Password Set",
+            "report": {
+                "dateFormat": "m/d/yyyy",
+                "align": "center"
+            }
+        },
+        "created": {
+            "attribute": "whenCreated",
+            "header": "Created",
+            "report": {
+                "dateFormat": "m/d/yyyy",
+                "align": "center"
+            }
+        }
+    },
+    "conditionalFormats": {
+        "trueFalse": [
+            {
+                "rule": "contains",
+                "value": "TRUE",
+                "background": "#C6EFCE",
+                "font": "#006100"
+            },
+            {
+                "rule": "contains",
+                "value": "FALSE",
+                "background": "#FFC7CE",
+                "font": "#9C0006"
+            }
+        ]
+    }
+}

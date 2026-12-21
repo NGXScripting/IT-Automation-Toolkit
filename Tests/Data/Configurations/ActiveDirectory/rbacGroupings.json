@@ -1,0 +1,81 @@
+{
+    "metadata": {
+        "description": "Department and role groups for Sync-ADGroups. Detail: docs\\Configuration.md."
+    },
+    "global": {
+        "_excludeComment": "Search scopes Sync-ADGroups skips; a scope left out here is grouped like staff.",
+        "exclude": [
+            "service",
+            "admin",
+            "test",
+            "ras",
+            "terminated"
+        ]
+    },
+    "sites": {
+        "HQ": {
+            "departmentPrefix": "HQ-DPT-",
+            "ungroupedTargetGroup": "UNGROUPED",
+            "departments": [
+                {
+                    "departmentName": "Accounting",
+                    "targetGroup": "ACCOUNTING"
+                },
+                {
+                    "departmentName": "Information Technology",
+                    "targetGroup": "IT"
+                },
+                {
+                    "departmentName": "Leadership Training",
+                    "targetGroup": "LEADERSHIP"
+                },
+                {
+                    "departmentName": "Maintenance",
+                    "targetGroup": "MAINT"
+                },
+                {
+                    "departmentName": "Production, Line 1",
+                    "targetGroup": "PRODUCTION"
+                },
+                {
+                    "departmentName": "Shipping",
+                    "targetGroup": "SHIPPING"
+                }
+            ],
+            "_rolesComment": "Job title -> role group, one per person. No rule: ungroupedRoleGroup. unmanagedRoleGroups are never added to or removed from.",
+            "rolePrefix": "HQ-RL-",
+            "ungroupedRoleGroup": "UNGROUPED",
+            "unmanagedRoleGroups": [
+                "GLBL-OFFICE",
+                "GLBL-PROD"
+            ],
+            "_groupContactsComment": "true: contacts are grouped too, in both scopes. false (here): users only, since a group membership does nothing for a contact.",
+            "groupContacts": false,
+            "roles": [
+                {
+                    "title": "Accountant",
+                    "targetGroup": "ACCOUNTANT"
+                },
+                {
+                    "title": "Electrician",
+                    "targetGroup": "ELECTRICIAN"
+                },
+                {
+                    "title": "IT Systems Administrator",
+                    "targetGroup": "ADMIN_IT"
+                },
+                {
+                    "title": "Shift Leader",
+                    "targetGroup": "SHIFT_LEADER"
+                },
+                {
+                    "title": [
+                        "Technician, Lubrication",
+                        "Technician, Maintenance"
+                    ],
+                    "targetGroup": "TECHNICIAN"
+                }
+            ]
+        }
+    }
+}

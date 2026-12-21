@@ -1,0 +1,25 @@
+{
+    "metadata": {
+        "description": "Mailbox settings for New-UserMailbox; a site block overrides defaults. Detail: docs\\Configuration.md."
+    },
+    "_createX400": "true: new mailboxes also get an X400 address, and one missing it gets it added. false: SMTP only. One setting for the whole toolkit.",
+    "createX400": true,
+    "defaults": {
+        "authentication": "Kerberos",
+        "smtpTemplate": "{givenName:1}.{sn}",
+        "_smtpTemplateComment": "Name template for the address before the @: {givenName:1}.{sn} gives 'm.obrien' for O'Brien, Mary-Jane.",
+        "collisionAttempts": 5,
+        "_collisionAttemptsComment": "Numbered tries when an address is taken (j.doe, j.doe2 ... up to this count); then the operator is asked.",
+        "emailAddressPolicyEnabled": false,
+        "_emailAddressPolicyComment": "false: the address policy is turned off before the addresses are written, so Exchange can't change them.",
+        "_x400TemplateComment": "Per site (O= is the site). Keeps capitals, drops accents; G cut to 16 and S to 40 characters. A collision numbers the surname (S=Doe2)."
+    },
+    "sites": {
+        "HQ": {
+            "connectionUri": "http://mail.example.test/PowerShell/",
+            "mailboxDatabase": "HQ-DB-01",
+            "smtpDomain": "example.test",
+            "x400Template": "X400:C=US;A= ;P=example;O=hq;S={sn};G={givenName};"
+        }
+    }
+}

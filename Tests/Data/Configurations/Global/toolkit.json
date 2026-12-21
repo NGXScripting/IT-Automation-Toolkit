@@ -1,0 +1,42 @@
+{
+    "metadata": {
+        "description": "Settings every script shares. Detail: docs\\Configuration.md."
+    },
+    "_recordPathDisplayComment": "How a script shows where it wrote its run record: relative = 'Logs\\...' inside the toolkit folder, full = the whole path, none = not shown.",
+    "recordPathDisplay": "relative",
+    "_consoleErrorDetailComment": "short: the main message (full detail in the run record); full: everything on screen. -Verbose always shows full.",
+    "consoleErrorDetail": "short",
+    "_recordRetentionDaysComment": "Days to keep run records under Logs; older ones are deleted when a script starts. Empty keeps them all.",
+    "recordRetentionDays": "",
+    "_runRecordsComment": "Run record path per script, with tokens ({Logs}, {date}, {time}, {username}, {site}, {profile}, {name}). A script with no path stops.",
+    "runRecords": {
+        "Update-ADEmployee": "{Logs}\\ActiveDirectory\\Update-ADEmployee\\Update Record {date}_{time} - {username}.json",
+        "Convert-ADAccount": "{Logs}\\ActiveDirectory\\Convert-ADAccount\\Account Conversion {date}_{time} - {name} - {username}.json",
+        "New-UserMailbox": "{Logs}\\ActiveDirectory\\New-UserMailbox\\Mailbox Creation {date}_{time} - {username}.json",
+        "Export-ADReport": "{Logs}\\ActiveDirectory\\Export-ADReport\\Report Record {date}_{time} - {site} {profile} - {username}.json",
+        "Sync-ADGroups": "{Logs}\\ActiveDirectory\\Sync-ADGroups\\Grouping Record {date}_{time} - {site} - {username}.json",
+        "Sync-ADPlacement": "{Logs}\\ActiveDirectory\\Sync-ADPlacement\\Placement Record {date}_{time} - {site} - {username}.json"
+    },
+    "_tokenFormatsComment": "Formats for {date} and {time} when the token doesn't give its own ({date:MM-dd-yy}). Keep seconds in time.",
+    "tokenFormats": {
+        "date": "yyyy-MM-dd",
+        "time": "HHmmss"
+    },
+    "_passwordProfilesComment": "Generated-password rules, one profile per system: length, characterSets, minimumFromEach, firstCharacterFrom.",
+    "passwordProfiles": {
+        "activeDirectory": {
+            "length": 11,
+            "characterSets": {
+                "upper": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+                "lower": "abcdefghijkmnpqrstuvwxyz",
+                "number": "23456789",
+                "special": "!#$%*?@"
+            },
+            "minimumFromEach": 1,
+            "firstCharacterFrom": [
+                "upper",
+                "lower"
+            ]
+        }
+    }
+}

@@ -1,0 +1,102 @@
+{
+    "metadata": {
+        "description": "Standard job titles and departments per site, and department placement. Detail: docs\\Configuration.md."
+    },
+    "settings": {
+        "_onUnknownComment": "A title not in its site's list. hold: nothing is written for that person until it's fixed. write: written as sent, and flagged.",
+        "onUnknown": "hold",
+        "_ignoreTitlesComment": "Regex, case ignored: a matching title isn't checked and gets no description unless its site lists it. Trainee, Operator: no standard description yet.",
+        "ignoreTitles": [
+            "^\\s*Service Account\\b",
+            "^\\s*SYSTEM\\s*$",
+            "^\\s*Trainee, Operator\\s*$"
+        ],
+        "_protectedDescriptionsComment": "Regex, case ignored: an account whose description matches keeps it (termination notes, contacts, admin and service accounts).",
+        "protectedDescriptions": [
+            "^\\s*No longer employed\\b",
+            "<term>",
+            "\\bDELETE\\b",
+            "^\\s*Disabled \\d{4}-\\d{2}-\\d{2}\\b",
+            "^\\s*Example Contact\\s*$",
+            "\\bAdmin(istrative)? account\\b",
+            "\\bService account\\b"
+        ],
+        "_placementComment": "Department OUs: placeNewAccounts and placeUpdatedAccounts (Update-ADEmployee), contactOU, and the scopes placement leaves alone.",
+        "placement": {
+            "placeNewAccounts": true,
+            "placeUpdatedAccounts": true,
+            "contactOU": "",
+            "exclude": [
+                "service",
+                "admin",
+                "test",
+                "ras",
+                "terminated"
+            ]
+        }
+    },
+    "sites": {
+        "_comment": "Per site: titles (description, aliases) and departments (aliases, ou under the users OU; {company} = the company OU). Case is ignored.",
+        "HQ": {
+            "titles": {
+                "Accountant": {
+                    "description": "Keep the books for the assigned area",
+                    "aliases": []
+                },
+                "Electrician": {
+                    "description": "Repair electrical equipment",
+                    "aliases": []
+                },
+                "IT Systems Administrator": {
+                    "description": "Run the servers and accounts",
+                    "aliases": []
+                },
+                "Shift Leader": {
+                    "description": "Lead the shift",
+                    "aliases": []
+                },
+                "Technician, Lubrication": {
+                    "description": "Lubricate the assigned equipment",
+                    "aliases": [
+                        "Lube Tech"
+                    ]
+                },
+                "Technician, Maintenance": {
+                    "description": "Maintain the assigned equipment",
+                    "aliases": []
+                }
+            },
+            "departments": {
+                "Accounting": {
+                    "aliases": [],
+                    "ou": "OU=accounting,{company}"
+                },
+                "Information Technology": {
+                    "aliases": [
+                        "IT",
+                        "IT Services"
+                    ],
+                    "ou": "OU=it"
+                },
+                "Leadership Training": {
+                    "aliases": [],
+                    "ou": "OU=leadership training,OU=HQ02"
+                },
+                "Maintenance": {
+                    "aliases": [
+                        "Maint Dept"
+                    ],
+                    "ou": "OU=maintenance,{company}"
+                },
+                "Production, Line 1": {
+                    "aliases": [],
+                    "ou": "OU=line 1,OU=production,{company}"
+                },
+                "Shipping": {
+                    "aliases": [],
+                    "ou": "OU=shipping,{company}"
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,10 @@
+# Runtime folders — keep structure, ignore contents
+Logs/**
+!Logs/**/
+!Logs/**/.gitkeep
+
+Data/**
+!Data/**/
+!Data/**/.gitkeep
+
+.vscode

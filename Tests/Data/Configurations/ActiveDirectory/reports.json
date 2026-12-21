@@ -1,0 +1,252 @@
+{
+    "metadata": {
+        "description": "Report profiles for Export-ADReport. Detail: docs\\Configuration.md."
+    },
+    "defaults": {
+        "_comment": "defaultProfile is used when a run does not name one - the bare 'HQ' form of the prompt, or a CLI call with no -reportProfile.",
+        "defaultProfile": "hr",
+        "customProfile": "custom",
+        "_customProfile": "The profile -includeAttributes builds on when no -p is given. With another profile, ' - Custom' is added to its file name.",
+        "objectTypes": [
+            "user",
+            "contact"
+        ],
+        "sortBy": "employee",
+        "_sortBy": "A column's key from attributes.json, or failing that its header. A list sorts by each in turn.",
+        "sortDescending": false,
+        "_profileScopes": "Per profile: only (just those scopes), include (the normal search plus those), exclude (scopes to skip; missing: all, []: none). only and include win.",
+        "dateTimeFormat": "m/d/yyyy h:mm AM/PM",
+        "_dateTimeFormat": "Excel format for a file-time attribute (pwdLastSet) named in -includeAttributes.",
+        "maxManagerLevels": 10,
+        "_maxManagerLevels": "The most manager levels a report may show, whatever is asked. 1 is Manager, 2 Upper Manager, then Manager 3 ...",
+        "managerChainEnd": "<--",
+        "_managerChainEnd": "What Manager 3 and up show once a chain ends: blank, repeat, or any text (<--). A profile may set its own.",
+        "readOnly": false,
+        "outputPath": "{Data}\\ActiveDirectory",
+        "excel": {
+            "_template": "Workbook the report is built on, for its theme. A profile can set its own, or an empty string for none.",
+            "template": "",
+            "headerBold": true,
+            "headerFontSize": 15,
+            "headerCenter": true,
+            "autoSize": true,
+            "freezeTopRow": true,
+            "_profileExcel": "Per profile: boldColumns (bold data cells) and fontSize. Excel options merge, so a profile names only what it changes."
+        }
+    },
+    "profiles": {
+        "custom": {
+            "description": "Built on the command line: Export-ADReport -site HQ -includeAttributes 'employee, ipPhone(Extension)'. Each item is a key from attributes.json or any LDAP attribute, with an optional header in brackets.",
+            "fileName": "{site} Custom Report.xlsx",
+            "readOnly": false,
+            "sortBy": [],
+            "columns": []
+        },
+        "hr": {
+            "description": "Clean employee roster for HR. Saved read-only so HR can open and save-a-copy without altering the live file.",
+            "fileName": "{site} Org Chart Report.xlsx",
+            "outputPath": "{Data}\\ActiveDirectory",
+            "readOnly": true,
+            "sortBy": "employee",
+            "columns": [
+                "employeeId",
+                "companyCode",
+                "department",
+                "employee",
+                "jobTitle",
+                "manager",
+                "hired",
+                "shiftGrade",
+                "description"
+            ]
+        },
+        "diagnostic-hr": {
+            "aliases": [
+                "diag-hr"
+            ],
+            "description": "Diagnostic view for HR: org chart membership health, manager rollup and Exchange visibility, without usernames or account types. Sorted by In Org Chart, then employee: problems float to the top, the rest stay in the HR report's order.",
+            "fileName": "{site} Diagnostic Org Chart Report.xlsx",
+            "outputPath": "{Data}\\ActiveDirectory",
+            "readOnly": false,
+            "sortBy": [
+                "inOrgChart",
+                "employee"
+            ],
+            "columns": [
+                "employeeId",
+                "companyCode",
+                "department",
+                "employee",
+                "jobTitle",
+                "manager",
+                "upperManager",
+                "inOrgChart",
+                "enabled",
+                "exchAttribute",
+                "hired",
+                "shiftGrade",
+                "description"
+            ]
+        },
+        "diagnostic-it": {
+            "aliases": [
+                "diag-it"
+            ],
+            "description": "IT troubleshooting view: the HR diagnostic plus usernames and account types. Adds org chart membership health, manager rollup, and Exchange visibility. Sorted by In Org Chart, then employee: problems float to the top, the rest stay in the HR report's order.",
+            "fileName": "{site} IT Diagnostic Org Chart Report.xlsx",
+            "outputPath": "{Data}\\ActiveDirectory",
+            "readOnly": false,
+            "sortBy": [
+                "inOrgChart",
+                "employee"
+            ],
+            "columns": [
+                "type",
+                "username",
+                "objectGuid",
+                "employeeId",
+                "companyCode",
+                "department",
+                "employee",
+                "jobTitle",
+                "manager",
+                "upperManager",
+                "inOrgChart",
+                "enabled",
+                "exchAttribute",
+                "hired",
+                "shiftGrade",
+                "description"
+            ]
+        },
+        "it": {
+            "description": "IT contact sheet. Account identity plus every contact attribute, no org chart diagnostics.",
+            "fileName": "{site} IT Contact Report.xlsx",
+            "outputPath": "{Data}\\ActiveDirectory",
+            "readOnly": false,
+            "sortBy": "employee",
+            "columns": [
+                "type",
+                "username",
+                "employeeId",
+                "companyCode",
+                "department",
+                "employee",
+                "jobTitle",
+                "email",
+                "deskPhone",
+                "extension",
+                "mobile",
+                "officeLocation"
+            ]
+        },
+        "itaccounts": {
+            "description": "IT all-accounts report: every user account at the site, disabled ones and every search scope included (service, admin, test, ras, terminated, contractors ...). Users only, no contacts.",
+            "aliases": [
+                "it-all"
+            ],
+            "fileName": "{site} IT All Accounts Report.xlsx",
+            "outputPath": "{Data}\\ActiveDirectory",
+            "readOnly": false,
+            "objectTypes": [
+                "user"
+            ],
+            "exclude": [],
+            "sortBy": "username",
+            "columns": [
+                "username",
+                "objectGuid",
+                "employee",
+                "jobTitle",
+                "department",
+                "company",
+                "manager",
+                "description",
+                "created",
+                "passwordLastSet",
+                "notes"
+            ]
+        },
+        "terminated": {
+            "description": "Terminated accounts only: every site's terminated OUs (the terminated search scope in environment.json).",
+            "fileName": "{site} Terminated Accounts.xlsx",
+            "outputPath": "{Data}\\ActiveDirectory",
+            "objectTypes": [
+                "user"
+            ],
+            "only": [
+                "terminated"
+            ],
+            "sortBy": "username",
+            "columns": [
+                "username",
+                "employee",
+                "department",
+                "description",
+                "created",
+                "passwordLastSet",
+                "notes"
+            ]
+        },
+        "audit": {
+            "description": "User access audit: one row per account with its identity, job and contact columns.",
+            "fileName": "{site} Audit Report.xlsx",
+            "outputPath": "{Data}\\ActiveDirectory",
+            "readOnly": false,
+            "sortBy": [
+                "department",
+                "employee"
+            ],
+            "columns": [
+                "type",
+                "username",
+                "employee",
+                "description",
+                "officeLocation",
+                "department",
+                "city",
+                "company",
+                "deskPhone",
+                "jobTitle",
+                "companyCode"
+            ]
+        },
+        "phonebook": {
+            "description": "Telephone directory. Enabled accounts and contacts holding at least one number, plus shared desk phones. Grouped by department, then company, with last names A-Z inside each.",
+            "fileName": "{site} Phone Directory.xlsx",
+            "outputPath": "{Data}\\Telephony",
+            "readOnly": true,
+            "sortBy": [
+                "department",
+                "companyCode",
+                "lastName"
+            ],
+            "enabledOnly": true,
+            "excel": {
+                "headerFontSize": 15,
+                "fontSize": 12,
+                "boldColumns": [
+                    "lastName"
+                ]
+            },
+            "requireAny": [
+                "extension",
+                "directNumber",
+                "mobile"
+            ],
+            "include": [
+                "sharedContacts"
+            ],
+            "columns": [
+                "lastName",
+                "firstName",
+                "extension",
+                "directNumber",
+                "mobile",
+                "companyCode",
+                "department",
+                "jobTitle"
+            ]
+        }
+    }
+}
